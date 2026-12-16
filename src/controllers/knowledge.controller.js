@@ -10,13 +10,13 @@ const {
 
 
 const {
-    responderConRAG
+    responderConMemoriaRAG
 } = require("../services/rag.service");
 
 // Registrar conocimiento en la base de datos vectorial
 async function registrarConocimiento(req, res) {
 
-    const { texto, source, category } = req.body;
+    const { texto, source, category } = req.body ?? {};
 
     if (
         typeof texto !== "string" ||
@@ -105,7 +105,7 @@ async function buscarInformacion(req, res) {
 }
 async function consultarAsistente(req, res) {
 
-    const { pregunta } = req.body;
+    const { pregunta } = req.body ?? {};
 
     // Validar la pregunta
     if (
@@ -125,8 +125,9 @@ async function consultarAsistente(req, res) {
     try {
 
         // Ejecutar nuestro sistema RAG
-        const resultado = await responderConRAG(
-            pregunta.trim()
+        const resultado = await responderConMemoriaRAG(
+            pregunta.trim(),
+            []
         );
 
         return res.status(200).json({

@@ -124,22 +124,6 @@ async function getRecentMessagesByConversationId(
 
 }
 
-async function registrarEvento(waMessageId) {
-
-    const [result] = await pool.execute(
-
-        `INSERT IGNORE INTO processed_webhook_messages
-        (wa_message_id, status)
-        VALUES (?, 'received')`,
-
-        [waMessageId]
-
-    );
-
-    return result.affectedRows === 1;
-
-}
-
 async function findOrCreateUserByWhatsApp(waId, name) {
 
     await pool.execute(

@@ -2,7 +2,7 @@ const express = require("express");
 
 const helmet = require("helmet");
 
-const rateLimit = require("express-rate-limit");
+const {rateLimit} = require("express-rate-limit");
 
 const healthRoutes = require("./routes/health.routes");
 
